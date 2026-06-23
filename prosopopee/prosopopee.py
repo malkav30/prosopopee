@@ -221,7 +221,8 @@ class Video:
         command_list = command.split()
         command_list.append(str(target))
         out = subprocess.check_output(command_list)
-        width, height = out.decode("utf-8").split(",")
+        print(out)
+        width, height = out.decode("utf-8").rstrip(", \n").split(",")
         return float(width) / int(height)
 
     def __repr__(self):
